@@ -38,14 +38,21 @@ import type {
 
 // ── Check if Firebase is configured ──────────────────────────
 function isFirebaseConfigured(): boolean {
-  return !!process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
+  // Must have both the db instance initialized and the config present
+  return (
+    !!db &&
+    !!(
+      process.env.NEXT_PUBLIC_FIREBASE_API_KEY ||
+      process.env.FIREBASE_WEBAPP_CONFIG
+    )
+  );
 }
 
 // ── Users ────────────────────────────────────────────────────
 
 export async function getStudentData(uid: string): Promise<User | null> {
   if (!isFirebaseConfigured()) return mockStudent;
-  const snap = await getDoc(doc(db, "users", uid));
+  const snap = await getDoc(doc(db!, "users", uid));
   return snap.exists() ? ({ uid: snap.id, ...snap.data() } as User) : null;
 }
 
@@ -53,7 +60,7 @@ export async function getStudentData(uid: string): Promise<User | null> {
 
 export async function getAvailableCourses(): Promise<Course[]> {
   if (!isFirebaseConfigured()) return mockCourses;
-  const snap = await getDocs(collection(db, "courses"));
+  const snap = await getDocs(collection(db!, "courses"));
   return snap.docs.map((d) => ({ courseId: d.id, ...d.data() } as Course));
 }
 
@@ -62,7 +69,7 @@ export async function getAvailableCourses(): Promise<Course[]> {
 export async function getStudentEnrollments(studentId: string): Promise<Enrollment[]> {
   if (!isFirebaseConfigured()) return mockEnrollments.filter(e => e.studentId === studentId);
   const q = query(
-    collection(db, "enrollments"),
+    collection(db!, "enrollments"),
     where("studentId", "==", studentId),
     orderBy("enrolledAt", "desc")
   );
@@ -78,7 +85,7 @@ export async function enrollStudent(
   semester: string
 ): Promise<string> {
   if (!isFirebaseConfigured()) return `mock-enroll-${Date.now()}`;
-  const docRef = await addDoc(collection(db, "enrollments"), {
+  const docRef = await addDoc(collection(db!, "enrollments"), {
     studentId,
     courseId,
     courseCode,
@@ -113,14 +120,14 @@ export async function checkInAttendance(
     type: "check-in",
   };
   if (!isFirebaseConfigured()) return { recordId: `mock-att-${Date.now()}`, ...record };
-  const docRef = await addDoc(collection(db, "attendance"), record);
+  const docRef = await addDoc(collection(db!, "attendance"), record);
   return { recordId: docRef.id, ...record };
 }
 
 export async function getAttendanceRecords(studentId: string): Promise<AttendanceRecord[]> {
   if (!isFirebaseConfigured()) return mockAttendanceRecords.filter(r => r.studentId === studentId);
   const q = query(
-    collection(db, "attendance"),
+    collection(db!, "attendance"),
     where("studentId", "==", studentId),
     orderBy("timestamp", "desc"),
     limit(10)
@@ -134,7 +141,7 @@ export async function getAttendanceRecords(studentId: string): Promise<Attendanc
 export async function getMessages(userId: string): Promise<Message[]> {
   if (!isFirebaseConfigured()) return mockMessages.filter(m => m.receiverId === userId);
   const q = query(
-    collection(db, "messages"),
+    collection(db!, "messages"),
     where("receiverId", "==", userId),
     orderBy("timestamp", "desc")
   );
@@ -145,7 +152,7 @@ export async function getMessages(userId: string): Promise<Message[]> {
 export async function getSentMessages(userId: string): Promise<Message[]> {
   if (!isFirebaseConfigured()) return mockMessages.filter(m => m.senderId === userId);
   const q = query(
-    collection(db, "messages"),
+    collection(db!, "messages"),
     where("senderId", "==", userId),
     orderBy("timestamp", "desc")
   );
@@ -155,13 +162,13 @@ export async function getSentMessages(userId: string): Promise<Message[]> {
 
 export async function sendMessage(message: Omit<Message, "messageId">): Promise<string> {
   if (!isFirebaseConfigured()) return `mock-msg-${Date.now()}`;
-  const docRef = await addDoc(collection(db, "messages"), message);
+  const docRef = await addDoc(collection(db!, "messages"), message);
   return docRef.id;
 }
 
 export async function markMessageRead(messageId: string): Promise<void> {
   if (!isFirebaseConfigured()) return;
-  await updateDoc(doc(db, "messages", messageId), { status: "read" });
+  await updateDoc(doc(db!, "messages", messageId), { status: "read" });
 }
 
 // ── Notifications ────────────────────────────────────────────
@@ -169,7 +176,7 @@ export async function markMessageRead(messageId: string): Promise<void> {
 export async function getNotifications(userId: string): Promise<Notification[]> {
   if (!isFirebaseConfigured()) return mockNotifications;
   const q = query(
-    collection(db, "notifications"),
+    collection(db!, "notifications"),
     where("userId", "==", userId),
     orderBy("timestamp", "desc"),
     limit(10)
@@ -180,6 +187,6 @@ export async function getNotifications(userId: string): Promise<Notification[]> 
 
 export async function markNotificationRead(notificationId: string): Promise<void> {
   if (!isFirebaseConfigured()) return;
-  await updateDoc(doc(db, "notifications", notificationId), { read: true });
+  await updateDoc(doc(db!, "notifications", notificationId), { read: true });
 }
 
