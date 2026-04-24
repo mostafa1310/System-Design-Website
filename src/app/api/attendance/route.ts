@@ -8,13 +8,19 @@ export async function GET(request: NextRequest) {
     const studentId = searchParams.get("studentId");
 
     if (!studentId) {
-      return NextResponse.json({ error: "studentId is required" }, { status: 400 });
+      return NextResponse.json(
+        { error: "studentId is required" },
+        { status: 400 },
+      );
     }
 
     const records = await getAttendanceRecords(studentId);
     return NextResponse.json({ records });
   } catch {
-    return NextResponse.json({ error: "Failed to fetch attendance" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to fetch attendance" },
+      { status: 500 },
+    );
   }
 }
 
@@ -25,17 +31,23 @@ export async function POST(request: NextRequest) {
     const { studentId, courseId, courseCode } = body;
 
     if (!studentId || !courseId || !courseCode) {
-      return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Missing required fields" },
+        { status: 400 },
+      );
     }
 
     const record = await checkInAttendance(studentId, courseId, courseCode);
 
-    return NextResponse.json({ 
+    return NextResponse.json({
       record,
       message: `Checked in successfully for ${courseCode}`,
-      newPercentage: 86 
+      newPercentage: 86,
     });
   } catch {
-    return NextResponse.json({ error: "Failed to record attendance" }, { status: 500 });
+    return NextResponse.json(
+      { error: "Failed to record attendance" },
+      { status: 500 },
+    );
   }
 }
