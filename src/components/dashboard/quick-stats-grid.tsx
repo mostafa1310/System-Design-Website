@@ -45,7 +45,7 @@ export default function QuickStatsGrid() {
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
       {stats.map((stat, i) => (
         <div
           key={stat.label}
@@ -60,15 +60,22 @@ export default function QuickStatsGrid() {
               <stat.icon className="h-5 w-5" />
             </div>
           </div>
-          <div className="mt-4">
-            <p className="text-2xl font-bold text-foreground">{stat.value}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{stat.label}</p>
-          </div>
-          <div className="mt-2 flex items-center gap-1">
-            {stat.trendUp && <TrendingUp className="h-3 w-3 text-success" />}
-            <span className={cn("text-[11px] font-medium", stat.trendUp ? "text-success" : "text-muted-foreground")}>
-              {stat.trend}
-            </span>
+          <div className="mt-4 min-w-0">
+            <p className="text-xs text-muted-foreground truncate">{stat.label}</p>
+            <p className="text-lg sm:text-2xl font-bold text-foreground truncate">{stat.value}</p>
+            <div className="mt-2 flex items-center gap-1">
+              {stat.trendUp ? (
+                <TrendingUp className="h-3 w-3 text-success" />
+              ) : (
+                <Clock className="h-3 w-3 text-muted-foreground" />
+              )}
+              <span className={cn(
+                "text-[10px] font-bold",
+                stat.trendUp ? "text-success" : "text-muted-foreground"
+              )}>
+                {stat.trend}
+              </span>
+            </div>
           </div>
         </div>
       ))}

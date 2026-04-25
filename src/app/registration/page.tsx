@@ -176,9 +176,9 @@ export default function RegistrationPage() {
         ) : (
           <div className="space-y-3">
             {myEnrollments.map((e) => (
-              <div key={e.enrollmentId} className="flex items-center justify-between rounded-2xl border border-card-border bg-card p-5">
+              <div key={e.enrollmentId} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-card-border bg-card p-5">
                 <div className="flex items-center gap-4">
-                  <div className={cn("flex h-10 w-10 items-center justify-center rounded-xl",
+                  <div className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
                     e.status === "completed" ? "bg-badge-green" : "bg-badge-blue")}>
                     <BookOpen className={cn("h-5 w-5", e.status === "completed" ? "text-success" : "text-secondary")} />
                   </div>
@@ -187,7 +187,7 @@ export default function RegistrationPage() {
                     <p className="text-xs text-muted-foreground">{e.semester}</p>
                   </div>
                 </div>
-                <span className={cn("rounded-full px-3 py-1 text-xs font-semibold",
+                <span className={cn("self-start sm:self-auto rounded-full px-3 py-1 text-xs font-semibold whitespace-nowrap",
                   e.status === "completed" ? "bg-badge-green text-success" : "bg-badge-blue text-secondary")}>
                   {e.status === "completed" ? `Completed — ${e.grade}` : "Enrolled"}
                 </span>

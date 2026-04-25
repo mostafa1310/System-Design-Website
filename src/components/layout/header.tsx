@@ -33,9 +33,10 @@ const typeColors: Record<Notification["type"], string> = {
 
 interface HeaderProps {
   title?: string;
+  onMenuClick?: () => void;
 }
 
-export default function Header({ title = "Dashboard" }: HeaderProps) {
+export default function Header({ title = "Dashboard", onMenuClick }: HeaderProps) {
   const router = useRouter();
   const [showNotifications, setShowNotifications] = useState(false);
   const [notifications, setNotifications] = useState(mockNotifications);
@@ -58,7 +59,7 @@ export default function Header({ title = "Dashboard" }: HeaderProps) {
 
   // Close dropdown when clicking outside
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
+    function handleClickOutside(event: PointerEvent) {
       if (
         dropdownRef.current &&
         !dropdownRef.current.contains(event.target as Node)
@@ -66,8 +67,8 @@ export default function Header({ title = "Dashboard" }: HeaderProps) {
         setShowNotifications(false);
       }
     }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("pointerdown", handleClickOutside);
+    return () => document.removeEventListener("pointerdown", handleClickOutside);
   }, []);
 
   // Fetch notifications from API
@@ -125,14 +126,23 @@ export default function Header({ title = "Dashboard" }: HeaderProps) {
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-card-border bg-header px-6 backdrop-blur-xl">
-      {/* Left: Page Title */}
-      <div>
-        <h2 className="text-lg font-semibold text-foreground">{title}</h2>
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-card-border bg-header px-4 backdrop-blur-xl">
+      {/* Left: Menu Toggle (Mobile) + Page Title */}
+      <div className="flex min-w-0 items-center gap-3">
+        {onMenuClick && (
+          <button
+            onClick={onMenuClick}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-card-border bg-card/50 text-muted-foreground hover:text-foreground transition-all active:scale-95 lg:hidden"
+            aria-label="Open menu"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-menu"><line x1="3" x2="21" y1="6" y2="6"/><line x1="3" x2="21" y1="12" y2="12"/><line x1="3" x2="21" y1="18" y2="18"/></svg>
+          </button>
+        )}
+        <h2 className="truncate text-xl font-bold tracking-tight text-foreground">{title}</h2>
       </div>
 
       {/* Right: Search + Notifications + Avatar */}
-      <div className="flex items-center gap-4">
+      <div className="flex shrink-0 items-center gap-3">
         {/* Search — now functional, navigates to registration with search */}
         <form onSubmit={handleSearch} className="relative hidden md:block">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -161,9 +171,9 @@ export default function Header({ title = "Dashboard" }: HeaderProps) {
             )}
           </button>
 
-          {/* Notification Dropdown */}
+          {/* Notification Dropdown — Responsive width and positioning */}
           {showNotifications && (
-            <div className="absolute right-0 top-12 w-80 rounded-xl border border-card-border bg-card shadow-2xl shadow-black/40 animate-slide-down">
+            <div className="absolute right-[-60px] sm:right-0 top-12 w-[calc(100vw-32px)] sm:w-80 z-50 rounded-xl border border-card-border bg-card shadow-2xl shadow-black/40 animate-slide-down">
               {/* Header */}
               <div className="flex items-center justify-between border-b border-card-border px-4 py-3">
                 <h3 className="text-sm font-semibold text-foreground">

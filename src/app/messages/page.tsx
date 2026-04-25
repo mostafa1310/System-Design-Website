@@ -91,8 +91,8 @@ export default function MessagesPage() {
 
   return (
     <AppShell title="Messages">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex h-[calc(100vh-10rem)] rounded-2xl border border-card-border bg-card overflow-hidden">
+      <div className="mx-auto max-w-7xl h-full">
+        <div className="flex h-[calc(100vh-12rem)] min-h-[500px] md:h-[calc(100vh-10rem)] rounded-2xl border border-card-border bg-card overflow-hidden">
           {/* Left Panel — Message List */}
           <div className={cn("w-full border-r border-card-border md:w-80 lg:w-96 flex flex-col", selected && "hidden md:flex")}>
             {/* Tabs + Compose */}

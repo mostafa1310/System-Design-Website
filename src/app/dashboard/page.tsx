@@ -22,9 +22,9 @@ export default function DashboardPage() {
         <QuickStatsGrid />
 
         {/* Main Grid: 2-column layout */}
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-3">
           {/* Left Column — 2/3 */}
-          <div className="space-y-6 lg:col-span-2">
+          <div className="min-w-0 space-y-4 md:space-y-6 lg:col-span-2">
             {/* M4: Assessments */}
             <AssessmentsWidget />
 
@@ -33,7 +33,7 @@ export default function DashboardPage() {
           </div>
 
           {/* Right Column — 1/3 */}
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-4 md:space-y-6">
             {/* M1: Attendance */}
             <AttendanceWidget />
 

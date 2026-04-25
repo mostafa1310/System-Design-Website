@@ -20,7 +20,7 @@ export default function RecentMessagesWidget() {
     .slice(0, 3);
 
   return (
-    <div className="rounded-2xl border border-card-border bg-card p-6 transition-all hover:border-primary/20 hover:shadow-lg hover:shadow-primary/5">
+    <div className="rounded-2xl border border-card-border bg-card p-4 sm:p-6 transition-all hover:border-primary/20 hover:shadow-lg hover:shadow-primary/5">
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-badge-blue">

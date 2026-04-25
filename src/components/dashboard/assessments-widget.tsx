@@ -65,59 +65,64 @@ function AssessmentCard({ assessment }: { assessment: Assessment }) {
   return (
     <div
       className={cn(
-        "group flex items-start gap-4 rounded-xl border border-card-border bg-background/50 p-4 transition-all duration-200 hover:border-primary/20 hover:bg-card-hover",
+        "group flex flex-col sm:flex-row items-start gap-3 rounded-xl border border-card-border bg-background/50 p-3 transition-all duration-200 hover:border-primary/20 hover:bg-card-hover",
         urgent && "border-warning/20"
       )}
     >
-      {/* Type Badge */}
-      <div className={cn("mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", type.bg)}>
-        <ClipboardList className={cn("h-5 w-5", type.text)} />
+      {/* Top row for mobile: Icon + Title */}
+      <div className="flex w-full items-center gap-3 sm:w-auto">
+        <div className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg", type.bg)}>
+          <ClipboardList className={cn("h-4.5 w-4.5", type.text)} />
+        </div>
+        <div className="min-w-0 flex-1 sm:hidden">
+          <h4 className="text-sm font-semibold text-foreground truncate">
+            {assessment.title}
+          </h4>
+          <p className="text-[10px] text-muted-foreground truncate">
+            {assessment.courseCode}
+          </p>
+        </div>
       </div>
 
-      {/* Content */}
-      <div className="flex-1 min-w-0">
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <h4 className="text-sm font-medium text-foreground truncate">
-              {assessment.title}
-            </h4>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              {assessment.courseCode} — {assessment.courseTitle}
-            </p>
+      {/* Content area */}
+      <div className="flex-1 min-w-0 w-full">
+        {/* Hidden on mobile top row, shown here for tablet+ */}
+        <div className="hidden sm:block">
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <h4 className="text-sm font-medium text-foreground truncate">
+                {assessment.title}
+              </h4>
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                {assessment.courseCode} — {assessment.courseTitle}
+              </p>
+            </div>
+            <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold", type.bg, type.text)}>
+              {type.label}
+            </span>
           </div>
-          <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold", type.bg, type.text)}>
-            {type.label}
-          </span>
         </div>
 
-        {/* Meta */}
-        <div className="mt-3 flex items-center gap-4">
-          <div className="flex items-center gap-1.5">
-            <Timer
-              className={cn(
-                "h-3.5 w-3.5",
-                urgent ? "text-warning" : "text-muted-foreground"
-              )}
-            />
-            <span
-              className={cn(
-                "text-xs font-medium",
-                urgent ? "text-warning" : "text-muted-foreground"
-              )}
-            >
+        {/* Meta Info — wrapped and compact */}
+        <div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:gap-x-4">
+          <div className="flex items-center gap-1">
+            <Timer className={cn("h-3 w-3 sm:h-3.5 sm:w-3.5", urgent ? "text-warning" : "text-muted-foreground")} />
+            <span className={cn("text-[10px] sm:text-xs font-bold sm:font-medium", urgent ? "text-warning" : "text-muted-foreground")}>
               {timeLeft}
             </span>
           </div>
-          {assessment.duration > 0 && (
-            <div className="flex items-center gap-1.5 text-muted-foreground">
-              <Clock className="h-3.5 w-3.5" />
-              <span className="text-xs">{assessment.duration} min</span>
-            </div>
-          )}
-          <div className="flex items-center gap-1.5 text-muted-foreground">
-            <BookOpen className="h-3.5 w-3.5" />
-            <span className="text-xs">{assessment.totalPoints} pts</span>
+          <div className="flex items-center gap-1 text-muted-foreground">
+            <Clock className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            <span className="text-[10px] sm:text-xs">{assessment.duration} min</span>
           </div>
+          <div className="flex items-center gap-1 text-muted-foreground">
+            <BookOpen className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            <span className="text-[10px] sm:text-xs">{assessment.totalPoints} pts</span>
+          </div>
+          {/* Badge shown only on mobile here */}
+          <span className={cn("sm:hidden shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-tight", type.bg, type.text)}>
+            {type.label}
+          </span>
         </div>
       </div>
     </div>
@@ -130,7 +135,7 @@ export default function AssessmentsWidget() {
     .sort((a, b) => new Date(a.deadline).getTime() - new Date(b.deadline).getTime());
 
   return (
-    <div className="rounded-2xl border border-card-border bg-card p-6 transition-all hover:border-primary/20 hover:shadow-lg hover:shadow-primary/5">
+    <div className="rounded-2xl border border-card-border bg-card p-3 sm:p-6 transition-all hover:border-primary/20 hover:shadow-lg hover:shadow-primary/5">
       {/* Header */}
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2">

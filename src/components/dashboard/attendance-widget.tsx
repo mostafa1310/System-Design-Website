@@ -88,7 +88,7 @@ export default function AttendanceWidget() {
     return () => clearTimeout(timer);
   }, []);
   return (
-    <div className="rounded-2xl border border-card-border bg-card p-6 transition-all hover:border-primary/20 hover:shadow-lg hover:shadow-primary/5">
+    <div className="rounded-2xl border border-card-border bg-card p-4 sm:p-6 transition-all hover:border-primary/20 hover:shadow-lg hover:shadow-primary/5">
       {/* Header */}
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -109,8 +109,8 @@ export default function AttendanceWidget() {
       </div>
 
       {/* Circular Progress */}
-      <div className="flex flex-col items-center py-4">
-        <div className="relative h-32 w-32">
+      <div className="flex flex-col items-center py-1 sm:py-2">
+        <div className="relative h-24 w-24 sm:h-32 sm:w-32">
           <svg className="h-full w-full -rotate-90" viewBox="0 0 120 120">
             <circle
               cx="60"

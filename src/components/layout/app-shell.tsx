@@ -14,9 +14,9 @@ export default function AppShell({ children, title }: AppShellProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-background">
-      {/* Desktop Sidebar */}
-      <div className="hidden lg:block">
+    <div className="flex min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-background">
+      {/* Desktop Sidebar — Fixed on the left */}
+      <div className="fixed inset-y-0 left-0 z-40 hidden lg:block">
         <Sidebar />
       </div>
 
@@ -24,15 +24,15 @@ export default function AppShell({ children, title }: AppShellProps) {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-fade-in"
             onClick={() => setMobileMenuOpen(false)}
           />
           <div className="relative z-10 h-full w-[260px] animate-slide-right">
-            <Sidebar />
+            <Sidebar onNavClick={() => setMobileMenuOpen(false)} className="border-r-0" />
           </div>
           <button
             onClick={() => setMobileMenuOpen(false)}
-            className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-card text-foreground"
+            className="absolute left-[270px] top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-card/80 text-foreground backdrop-blur-md shadow-lg"
             aria-label="Close menu"
           >
             <X className="h-5 w-5" />
@@ -40,25 +40,15 @@ export default function AppShell({ children, title }: AppShellProps) {
         </div>
       )}
 
-      {/* Main Content */}
-      <div className="flex flex-1 flex-col lg:pl-[260px]">
-        {/* Mobile Header Toggle */}
-        <div className="flex items-center gap-3 px-4 py-3 lg:hidden">
-          <button
-            onClick={() => setMobileMenuOpen(true)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-card-border text-muted-foreground hover:bg-card-hover hover:text-foreground transition-colors"
-            aria-label="Open menu"
-          >
-            <Menu className="h-5 w-5" />
-          </button>
-        </div>
+      {/* Main Content Area */}
+      <div className="flex min-w-0 max-w-full flex-1 flex-col overflow-x-hidden transition-all duration-300 lg:pl-[260px]">
+        <Header title={title} onMenuClick={() => setMobileMenuOpen(true)} />
 
-        <Header title={title} />
-
-        <main className="flex-1 p-6">
+        <main className="flex-1 p-2 md:p-4 lg:p-6">
           {children}
         </main>
       </div>
     </div>
   );
 }
+

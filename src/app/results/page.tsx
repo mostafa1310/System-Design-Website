@@ -64,7 +64,7 @@ export default function ResultsPage() {
     <AppShell title="Academic Results">
       <div className="mx-auto max-w-7xl space-y-6">
         {/* GPA Summary Cards */}
-        <div className="grid gap-4 md:grid-cols-4">
+        <div className="grid gap-4 grid-cols-2 md:grid-cols-4">
           <div className="rounded-2xl border border-card-border bg-card p-5">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">

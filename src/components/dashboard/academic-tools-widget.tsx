@@ -50,7 +50,7 @@ const tools = [
 
 export default function AcademicToolsWidget() {
   return (
-    <div className="rounded-2xl border border-card-border bg-card p-6 transition-all hover:border-primary/20 hover:shadow-lg hover:shadow-primary/5">
+    <div className="rounded-2xl border border-card-border bg-card p-3 sm:p-6 transition-all hover:border-primary/20 hover:shadow-lg hover:shadow-primary/5">
       {/* Header */}
       <div className="mb-4 flex items-center gap-2">
         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-badge-yellow">
@@ -61,31 +61,31 @@ export default function AcademicToolsWidget() {
         </h3>
       </div>
 
-      {/* Tools Grid */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {/* Tools Grid — 2 columns of horizontal items on mobile, 3 on desktop */}
+      <div className="grid grid-cols-1 gap-2 xs:grid-cols-2 sm:grid-cols-2 lg:grid-cols-3">
         {tools.map((tool) => (
           <a
             key={tool.name}
             href={tool.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col items-center gap-2 rounded-xl border border-card-border bg-background/50 p-4 text-center transition-all duration-200 hover:border-primary/20 hover:bg-card-hover hover:shadow-md hover:-translate-y-0.5"
+            className="group flex items-center gap-3 rounded-xl border border-card-border bg-background/50 p-2.5 transition-all duration-200 hover:border-primary/20 hover:bg-card-hover"
           >
             <div
               className={cn(
-                "flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br text-white text-sm font-bold shadow-lg transition-transform duration-200 group-hover:scale-110",
+                "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br text-white text-[10px] font-bold shadow-sm transition-transform duration-200 group-hover:scale-105",
                 tool.color
               )}
             >
               {tool.icon}
             </div>
-            <div>
-              <p className="text-xs font-medium text-foreground">{tool.name}</p>
-              <p className="text-[10px] text-muted-foreground">
+            <div className="min-w-0 flex-1">
+              <p className="text-[11px] font-semibold text-foreground truncate">{tool.name.replace("Microsoft ", "")}</p>
+              <p className="text-[9px] text-muted-foreground truncate">
                 {tool.description}
               </p>
             </div>
-            <ExternalLink className="h-3 w-3 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
+            <ExternalLink className="hidden lg:block h-3 w-3 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
           </a>
         ))}
       </div>
